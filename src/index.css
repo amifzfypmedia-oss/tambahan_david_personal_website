@@ -1,0 +1,134 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --page-bg: #ffffff;
+  --page-bg-gradient: linear-gradient(180deg, #ffffff 0%, #f8fafc 45%, #f4f7fb 100%);
+  --nav-bg: rgba(255, 255, 255, 0.94);
+  --nav-border: #eef2f6;
+  --card-bg: #ffffff;
+  --card-border: #e6ecf2;
+  --card-shadow: 0 8px 30px rgba(15, 23, 42, 0.045);
+  --subcard-bg: #f8fafc;
+  --subcard-border: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent-emerald: #10b981;
+  --chart-grid: #e2e8f0;
+  --chart-axis: #64748b;
+  --chart-dot-bg: #ffffff;
+  --chart-zero: #94a3b8;
+  --scroll-track: #f1f5f9;
+  --scroll-thumb: #cbd5e1;
+  --scroll-thumb-hover: #94a3b8;
+}
+
+.dark {
+  --page-bg: #0c2229;
+  --page-bg-gradient: radial-gradient(ellipse 85% 50% at 50% 0%, #154047 0%, #0e2a31 46%, #0b1f26 100%);
+  --nav-bg: rgba(9, 15, 29, 0.94);
+  --nav-border: rgba(30, 41, 59, 0.85);
+  --card-bg: #0e1629;
+  --card-border: #1e2d45;
+  --card-shadow: 0 14px 40px rgba(2, 6, 23, 0.36);
+  --subcard-bg: #0a1120;
+  --subcard-border: #1c2a42;
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-emerald: #10b981;
+  --chart-grid: #1e2d45;
+  --chart-axis: #94a3b8;
+  --chart-dot-bg: #0e1629;
+  --chart-zero: #475569;
+  --scroll-track: #0b1a22;
+  --scroll-thumb: #1e3340;
+  --scroll-thumb-hover: #2d4c5e;
+}
+
+body {
+  background-color: var(--page-bg);
+  background-image: var(--page-bg-gradient);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--scroll-track);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scroll-thumb-hover);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Primary elevated card surface matching the reference clean rounded aesthetic */
+.glass-panel {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  border-radius: 1.25rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.dw-subcard {
+  background: var(--subcard-bg);
+  border: 1px solid var(--subcard-border);
+  border-radius: 0.875rem;
+}
+
+.dw-nav-pill-active {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+.dark .dw-nav-pill-active {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.chart-tooltip {
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.status-dot {
+  animation: pulseGlow 2.4s infinite;
+}
